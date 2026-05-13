@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
 namespace SessionShPP
 {
     internal class DevelopmentServerBuilder : IServerBuilder
@@ -12,6 +11,22 @@ namespace SessionShPP
         public DevelopmentServerBuilder()
         {
             _server = new VirtualServer();
+
+            SetCPU(2);
+            SetMemory(8);
+            SetOperatingSystem("Ubuntu");
+
+            SetNetworkConfiguration(new List<string>
+            {
+                "Local Network",
+                "VPN Enabled"
+            });
+
+            SetAdditionalOptions(new List<string>
+            {
+                "Debug Mode",
+                "Hot Reload"
+            });
         }
         public void SetCPU(int cpu)
         {

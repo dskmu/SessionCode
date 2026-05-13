@@ -12,6 +12,24 @@ namespace SessionShPP
         public ProductionServerBuilder()
         {
             _server = new VirtualServer();
+
+            SetCPU(16);
+            SetMemory(64);
+            SetOperatingSystem("Windows Server 2022");
+
+            SetNetworkConfiguration(new List<string>
+            {
+                "Public Network",
+                "Load Balancer",
+                "Firewall Enabled"
+            });
+
+            SetAdditionalOptions(new List<string>
+            {
+                "Monitoring",
+                "Auto Backup",
+                "High Availability"
+            });
         }
         public void SetCPU(int cpu)
         {

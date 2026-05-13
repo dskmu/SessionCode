@@ -11,26 +11,30 @@ namespace SessionShPP
         public int CPU { get; set; }
         public int Memory { get; set; }
         public string OperatingSystem { get; set; }
-        public List<string> NetworkConfiguration { get; set; }
-        public List<string> AdditionalOptions { get; set; }
+        public List<string> NetworkConfiguration { get; set; } = new();
+        public List<string> AdditionalOptions { get; set; } = new();
 
 
         public string GetServerDetails()
         {
             StringBuilder details = new StringBuilder();
+
             details.AppendLine($"CPU: {CPU} cores");
             details.AppendLine($"Memory: {Memory} GB");
             details.AppendLine($"Operating System: {OperatingSystem}");
-            //details.AppendLine("Network Configuration:");
-            //foreach (var config in NetworkConfiguration)
-            //{
-            //    details.AppendLine($"- {config}");
-            //}
-            //details.AppendLine("Additional Options:");
-            //foreach (var option in AdditionalOptions)
-            //{
-            //    details.AppendLine($"- {option}");
-            //}
+
+            details.AppendLine("Network Configuration:");
+            foreach (var config in NetworkConfiguration)
+            {
+                details.AppendLine($"- {config}");
+            }
+
+            details.AppendLine("Additional Options:");
+            foreach (var option in AdditionalOptions)
+            {
+                details.AppendLine($"- {option}");
+            }
+
             return details.ToString();
         }
 

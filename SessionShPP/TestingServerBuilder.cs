@@ -12,6 +12,22 @@ namespace SessionShPP
         public TestingServerBuilder()
         {
             _server = new VirtualServer();
+
+            SetCPU(4);
+            SetMemory(16);
+            SetOperatingSystem("Ubuntu Testing");
+
+            SetNetworkConfiguration(new List<string>
+            {
+                "Testing Network",
+                "Internal Access"
+            });
+
+            SetAdditionalOptions(new List<string>
+            {
+                "Logging Enabled",
+                "Test Environment"
+            });
         }
         public void SetCPU(int cpu)
         {
